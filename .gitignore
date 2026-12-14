@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Old / generated data
+results/baseline/
+results/golden/
+data/phantom/
+
+# HLS build outputs
+hls/tb_xray
+hls/tb_xray_asan
+hls/*.exe
+hls/vitis_xray/
+
+# Vivado / Vitis logs and junk
+*.log
+!docs/xray_enhance_csim.log
+*.jou
+.Xil/
+*.wdb
+*.vcd
+
+# Licenses and OS files
+*.lic
+Thumbs.db
+desktop.ini
+
+# results/fpga_results.json is hand-edited: keep it under version control

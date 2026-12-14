@@ -1,0 +1,7 @@
+# pip install -r requirements.txt      (Python 3.10 - 3.13)
+numpy>=1.24
+opencv-python>=4.8
+scikit-image>=0.21     # SSIM only; without it SSIM shows a dash and everything else works
+streamlit>=1.30        # GUI (installs pandas as its own dependency)
+plotly>=5.18           # GUI charts
+# optional: pytest     # `python run_tests.py` works without it

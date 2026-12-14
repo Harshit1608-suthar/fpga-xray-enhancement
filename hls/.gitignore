@@ -1,0 +1,17 @@
+# Compiled testbench binaries. Rebuilt in seconds by `make test`, and an ELF
+# built on one machine will not run on another -- there is no reason for these
+# to travel with the project.
+tb_xray
+tb_xray_asan
+tb_xray.exe
+tb_xray_asan.exe
+*.o
+
+# Vitis HLS project directory. Tens of megabytes of generated RTL, logs and
+# reports, all reproducible from `vitis_hls -f run_hls.tcl`. The two numbers
+# you actually need from it get copied into ../results/fpga_results.json by
+# hand, which is the whole reason that file exists.
+vitis_xray/
+*.log
+*.jou
+.Xil/

@@ -1,0 +1,88 @@
+{
+  "_README": [
+    "Fill in numbers as you obtain them; leave everything else null.",
+    "The GUI shows a dash for null. Never type a number you did not measure.",
+    "timing.latency_cycles / clock_mhz : from the Vitis HLS csynth report.",
+    "timing.ms_per_frame : ONLY if timed on the board (say how in measured_how).",
+    "resources.* : csynth estimate or Vivado post-implementation (say which in meta.source).",
+    "quality.max_abs_diff_vs_golden : board output vs results/golden_1024/gold_stage3_unsharp.pgm.",
+    "The original v1 @ 512 numbers are kept in fpga_results_v1_512.json."
+  ],
+  "meta": {
+    "build": "v3 @ 1024×1024 (2 fused passes, 2 pixels per clock)",
+    "board": "PYNQ-Z2 (Zynq XC7Z020-1CLG400C)",
+    "source": "Measured on the PYNQ-Z2 board (PYNQ 3.1.1, 2026-11-13); resources from Vivado 2026.1 post-implementation (build v3_1024)",
+    "vitis_hls_version": "2026.1",
+    "vivado_version": "2026.1",
+    "date": "2026-11-13"
+  },
+  "timing": {
+    "clock_mhz": 100,
+    "latency_cycles": 1182774,
+    "ms_per_frame": 13.787,
+    "measured_how": "measured on the PYNQ-Z2: median of 50 runs, ap_start -> ap_done, real DDR (co-simulation 11.83 ms without DDR effects)",
+    "arm_ms_per_frame": 182.3
+  },
+  "resources": {
+    "LUT": 8494,
+    "FF": 10460,
+    "DSP": 24,
+    "BRAM_18K": 56
+  },
+  "quality": {
+    "max_abs_diff_vs_golden": 0
+  },
+  "notes": "Board (PYNQ-Z2, real DDR): 13.79 ms per 1024x1024 frame (72.5 fps), stdev 0.01 ms over 50 runs; bit-exact with the golden image, and with the ARM integer reference on a worst-case flat image. Round trip incl. Python copies 24.1 ms. PYNQ ARM Cortex-A9 with OpenCV 182.3 ms -> FPGA 13.2x faster. Co-simulation 11.83 ms (no DDR), PASS. Vivado: WNS +0.642 ns at 100 MHz; LUT 8,494, FF 10,460, BRAM 28 of 140 BRAM36 (= 56 BRAM_18K), DSP 24; est. power 1.537 W (whole chip).",
+  "cosim": {
+    "status": "Pass",
+    "simulator": "xsim (Verilog)",
+    "transactions": 2,
+    "latency_cycles_min": 1180007,
+    "latency_cycles_avg": 1181390,
+    "latency_cycles_max": 1182774,
+    "hls_estimate_cycles": [
+      1173841,
+      1182225
+    ],
+    "report": "results/cosim_v3_1024/xray_enhance_cosim.rpt",
+    "elapsed_min": 44.6,
+    "peak_ram_gb": 12.2,
+    "note": "dependency checker disabled (-disable_dependency_check): same-bin back-to-back histogram accesses are intended and resolved by a forwarding register; outputs bit-exact"
+  },
+  "board": {
+    "pynq": "3.1.1",
+    "python": "3.10.4",
+    "opencv_on_arm": "4.5.4",
+    "date": "2026-11-13 (the board's own clock read 2025-05-03; it has no network time)",
+    "fpga_hw_ms": {
+      "median": 13.787366000030943,
+      "min": 13.77704599997287,
+      "max": 13.838295000027756,
+      "stdev": 0.00960093849517603,
+      "n": 50
+    },
+    "fpga_round_trip_ms": {
+      "median": 24.140301999977964,
+      "min": 23.966731999962576,
+      "max": 26.321409000047424,
+      "stdev": 0.3315540250605071,
+      "n": 50
+    },
+    "arm_opencv_ms": {
+      "median": 182.3219720000111,
+      "min": 182.13365499991596,
+      "max": 183.59288000010565,
+      "stdev": 0.5437704239094132,
+      "n": 10
+    },
+    "arm_integer_reference_ms": 5311.815044000014,
+    "bit_exact_vs_golden": true,
+    "arm_integer_reference_bit_exact": true,
+    "flat_image": {
+      "image": "flat image (all pixels = 100)",
+      "fpga_hw_ms": 14.082634000033067,
+      "max_abs_diff_vs_arm_ref": 0
+    },
+    "raw_file": "results/board_v3_1024/board_results_xray_v3_1024.json"
+  }
+}

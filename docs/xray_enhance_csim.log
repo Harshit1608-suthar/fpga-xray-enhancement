@@ -1,0 +1,61 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../tb_xray_enhance.cpp in debug mode
+   Compiling ../../../../xray_enhance.cpp in debug mode
+   Generating csim.exe
+================================================================
+HLS BIT-EXACTNESS TESTBENCH
+  C++ pipeline vs the Python golden reference (pipeline.py _hw)
+  config contract 0xad91e2ed
+================================================================
+
+0. Arithmetic assumptions
+-------------------------
+  PASS  signed >> rounds down: (-24 >> 4) == -2
+  PASS  and / does NOT: (-24 / 16) == -1, so `/` would be
+        wrong by one gray level on negative detail
+  PASS  blend bit-slicing at the left edge: -128 >> 8 == -1, -128 & 255 == 128
+  PASS  blend worst case 16711680 needs >16 bits (a short holds 0)
+
+1. Golden reference files
+-------------------------
+  found golden files in C:/fpga/xray-enhance/results/golden_1024
+  all four images loaded, 1024x1024, 8-bit
+
+2. Naive C++ (written straight from pipeline.py) vs golden
+----------------------------------------------------------
+  PASS  stage 1  Gaussian                            bit-exact
+  PASS  stage 2  CLAHE                               bit-exact
+  PASS  stage 3  unsharp                             bit-exact
+
+3. Synthesis target (line buffers) vs golden, stage by stage
+------------------------------------------------------------
+  PASS  stage 1  xray_gaussian                       bit-exact
+  PASS  stage 2  xray_clahe                          bit-exact
+  PASS  stage 3  xray_unsharp                        bit-exact
+
+4. Line-buffer version vs naive version (independent paths)
+-----------------------------------------------------------
+  PASS  stage 1  line buffer == naive loop           bit-exact
+  PASS  stage 3  line buffer == naive loop           bit-exact
+
+5. xray_enhance() end to end, no golden images in between
+---------------------------------------------------------
+  PASS  full pipeline output (v3, 2 px/clock)        bit-exact
+
+6. Worst-case histogram: a flat image (one bin holds a whole tile)
+-----------------------------------------------------------------
+  PASS  flat image  xray_clahe == naive              bit-exact
+  PASS  flat image  xray_enhance == naive            bit-exact
+
+================================================================
+ALL 15 CHECKS PASSED -- the C++ is bit-exact with pipeline.py
+
+What this does and does not mean:
+  It DOES mean the arithmetic is right, and that any later
+  mismatch on the board is about moving data, not about maths.
+  It does NOT mean the design is fast, small enough, or that
+  the pragmas work. C simulation ignores every pragma. Run
+  C synthesis next and read the II and utilisation numbers.
+================================================================
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

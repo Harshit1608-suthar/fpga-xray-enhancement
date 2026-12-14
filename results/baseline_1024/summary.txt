@@ -1,0 +1,27 @@
+source      : data/raw/nih_01.png
+degradation : Gaussian noise sigma=8, seed=42
+parameters  : CLAHE clip 2 (height 512), unsharp K=8 (amount 0.5)
+CNR boxes   : signal (736, 288, 50, 50), background (376, 840, 50, 50)  [auto flat-pair (clean gap 181.9 levels)]
+
+QUALITY, integer (_hw) path. PSNR/SSIM vs clean judge stage 1 only;
+they are expected to fall through CLAHE/unsharp.
+  stage            PSNR    SSIM     CNR   bg std  glob std  entropy
+  Degraded input   30.28  0.5817  16.982    8.24     68.88    7.755
+  1. Gaussian      37.72  0.8705  25.834    2.63     68.36    7.717
+  2. CLAHE         19.61  0.7595  13.419    5.82     71.48    7.861
+  3. Unsharp       19.54  0.7295  12.972    6.64     71.58    7.888
+
+SPEED (median of 20, 5 warm-up discarded)
+  stage         _cv ms   _hw ms
+  gaussian       0.450    53.98
+  clahe          1.379    39.63
+  unsharp        0.781    61.39
+  end_to_end     2.775   152.37
+  CPU baseline: 2.775 ms/frame = 360 FPS (this machine, this run)
+
+AGREEMENT _cv vs _hw   isolated max / %px    cumulative max / %px
+  Gaussian              0 /   0.0%           0 /   0.0%
+  CLAHE                 1 /  51.6%           1 /  51.6%
+  Unsharp               1 /  24.6%           3 /  64.7%
+
+wrote results/baseline_1024/ and results/golden_1024/ (golden vectors come from the _hw path of THIS image)

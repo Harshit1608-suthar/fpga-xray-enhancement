@@ -1,0 +1,232 @@
+{
+  "environment": {
+    "timestamp": "2026-11-18T11:16:21",
+    "python": "3.13.1",
+    "numpy": "2.3.3",
+    "opencv": "5.0.0",
+    "ssim_backend": "scikit-image",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel"
+  },
+  "source": "data/raw/nih_01.png",
+  "parameters": {
+    "sigma": 8,
+    "seed": 42,
+    "clahe_clip": 2.0,
+    "clip_height": 512,
+    "unsharp_k": 8,
+    "signal_roi": [
+      736,
+      288,
+      50,
+      50
+    ],
+    "background_roi": [
+      376,
+      840,
+      50,
+      50
+    ],
+    "roi_source": "auto flat-pair (clean gap 181.9 levels)"
+  },
+  "quality": {
+    "cv": [
+      {
+        "stage": "Degraded input",
+        "psnr": 30.27779030214189,
+        "ssim": 0.5817430588375246,
+        "cnr": 16.981506488976603,
+        "bg_std": 8.237294740386554,
+        "global_std": 68.88103981398255,
+        "entropy": 7.75495062578236
+      },
+      {
+        "stage": "1. Gaussian",
+        "psnr": 37.721711745923926,
+        "ssim": 0.87046021604339,
+        "cnr": 25.833630636484695,
+        "bg_std": 2.634551316638186,
+        "global_std": 68.35770649614872,
+        "entropy": 7.716772231789235
+      },
+      {
+        "stage": "2. CLAHE",
+        "psnr": 19.534214621120157,
+        "ssim": 0.7577182415401369,
+        "cnr": 13.385356460019228,
+        "bg_std": 5.824039161956245,
+        "global_std": 71.46937041021513,
+        "entropy": 7.85521995532149
+      },
+      {
+        "stage": "3. Unsharp",
+        "psnr": 19.496058850856095,
+        "ssim": 0.7284300186291611,
+        "cnr": 12.922289956447331,
+        "bg_std": 6.657242323965683,
+        "global_std": 71.57323878743654,
+        "entropy": 7.70043416752723
+      }
+    ],
+    "hw": [
+      {
+        "stage": "Degraded input",
+        "psnr": 30.27779030214189,
+        "ssim": 0.5817430588375246,
+        "cnr": 16.981506488976603,
+        "bg_std": 8.237294740386554,
+        "global_std": 68.88103981398255,
+        "entropy": 7.75495062578236
+      },
+      {
+        "stage": "1. Gaussian",
+        "psnr": 37.721711745923926,
+        "ssim": 0.87046021604339,
+        "cnr": 25.833630636484695,
+        "bg_std": 2.634551316638186,
+        "global_std": 68.35770649614872,
+        "entropy": 7.716772231789235
+      },
+      {
+        "stage": "2. CLAHE",
+        "psnr": 19.611267949023855,
+        "ssim": 0.7594566732611279,
+        "cnr": 13.41941389721976,
+        "bg_std": 5.8211516523794495,
+        "global_std": 71.4843281230268,
+        "entropy": 7.860590684634223
+      },
+      {
+        "stage": "3. Unsharp",
+        "psnr": 19.536199631072147,
+        "ssim": 0.72952005098679,
+        "cnr": 12.971794792120475,
+        "bg_std": 6.63899192347754,
+        "global_std": 71.58014842585517,
+        "entropy": 7.8883537012742835
+      }
+    ]
+  },
+  "timing": {
+    "cv": {
+      "gaussian": {
+        "median_ms": 0.4498499911278486,
+        "mean_ms": 0.4823249997571111,
+        "std_ms": 0.12313127554334878,
+        "min_ms": 0.304599991068244,
+        "max_ms": 0.902600004337728,
+        "repeats": 20,
+        "fps": 2222.9632538011924
+      },
+      "clahe": {
+        "median_ms": 1.3792999961879104,
+        "mean_ms": 1.4809949905611575,
+        "std_ms": 0.3477308670813759,
+        "min_ms": 1.1546000023372471,
+        "max_ms": 2.700100012589246,
+        "repeats": 20,
+        "fps": 725.0054395445412
+      },
+      "unsharp": {
+        "median_ms": 0.7814499840606004,
+        "mean_ms": 0.837239995598793,
+        "std_ms": 0.1264576179516047,
+        "min_ms": 0.7282999577000737,
+        "max_ms": 1.1337999603711069,
+        "repeats": 20,
+        "fps": 1279.6724299663576
+      },
+      "end_to_end": {
+        "median_ms": 2.77499997173436,
+        "mean_ms": 2.7683449938194826,
+        "std_ms": 0.3127391765380057,
+        "min_ms": 2.349300018977374,
+        "max_ms": 3.5220999852754176,
+        "repeats": 20,
+        "fps": 360.3603640309248
+      }
+    },
+    "hw": {
+      "gaussian": {
+        "median_ms": 53.98494997643866,
+        "mean_ms": 55.161309996037744,
+        "std_ms": 2.8470582232038724,
+        "min_ms": 52.43679997511208,
+        "max_ms": 64.13490005070344,
+        "repeats": 20,
+        "fps": 18.52368114514217
+      },
+      "clahe": {
+        "median_ms": 39.63244997430593,
+        "mean_ms": 40.09959999239072,
+        "std_ms": 1.805747092991455,
+        "min_ms": 38.691099965944886,
+        "max_ms": 46.70919995987788,
+        "repeats": 20,
+        "fps": 25.23184917027105
+      },
+      "unsharp": {
+        "median_ms": 61.39419999090023,
+        "mean_ms": 61.419945006491616,
+        "std_ms": 0.6923136970723098,
+        "min_ms": 60.45119999907911,
+        "max_ms": 62.80620000325143,
+        "repeats": 20,
+        "fps": 16.28818357675837
+      },
+      "end_to_end": {
+        "median_ms": 152.37129997694865,
+        "mean_ms": 152.5368399976287,
+        "std_ms": 1.0776717932095572,
+        "min_ms": 150.79560002777725,
+        "max_ms": 155.00260004773736,
+        "repeats": 20,
+        "fps": 6.562915720685484
+      }
+    }
+  },
+  "agreement": {
+    "denoised": {
+      "isolated": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pct_pixels_differing": 0.0,
+        "bit_exact": true
+      },
+      "cumulative": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "pct_pixels_differing": 0.0,
+        "bit_exact": true
+      }
+    },
+    "contrast": {
+      "isolated": {
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.5162487030029297,
+        "pct_pixels_differing": 51.62487030029297,
+        "bit_exact": false
+      },
+      "cumulative": {
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.5162487030029297,
+        "pct_pixels_differing": 51.62487030029297,
+        "bit_exact": false
+      }
+    },
+    "output": {
+      "isolated": {
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.24576854705810547,
+        "pct_pixels_differing": 24.576854705810547,
+        "bit_exact": false
+      },
+      "cumulative": {
+        "max_abs_diff": 3,
+        "mean_abs_diff": 0.6937103271484375,
+        "pct_pixels_differing": 64.74428176879883,
+        "bit_exact": false
+      }
+    }
+  }
+}

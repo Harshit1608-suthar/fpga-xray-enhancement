@@ -1,0 +1,57 @@
+{
+  "build": "xray_v3_1024",
+  "img_size": 1024,
+  "date": "2025-05-03T16:58:33",
+  "pynq": "3.1.1",
+  "python": "3.10.4",
+  "ip": "xray_enhance_0",
+  "phys_addr": "0x40000000",
+  "arg_offsets": {
+    "src": "0x10",
+    "scratch": "0x1c",
+    "dst": "0x28"
+  },
+  "correctness": {
+    "bit_exact_vs_golden": true,
+    "max_abs_diff": 0,
+    "pixels_differing": 0,
+    "still_bit_exact_after_timing": true
+  },
+  "fpga_hw_ms": {
+    "median": 13.787366000030943,
+    "min": 13.77704599997287,
+    "max": 13.838295000027756,
+    "stdev": 0.00960093849517603,
+    "n": 50
+  },
+  "fpga_round_trip_ms": {
+    "median": 24.140301999977964,
+    "min": 23.966731999962576,
+    "max": 26.321409000047424,
+    "stdev": 0.3315540250605071,
+    "n": 50
+  },
+  "cosim_ms": 11.82774,
+  "laptop_cpu_ms": 2.979,
+  "arm": {
+    "available": true,
+    "opencv": "4.5.4",
+    "cv_threads": 2,
+    "cv": {
+      "median": 182.3219720000111,
+      "min": 182.13365499991596,
+      "max": 183.59288000010565,
+      "stdev": 0.5437704239094132,
+      "n": 10
+    },
+    "hw_ref_ms": 5311.815044000014,
+    "hw_ref_bit_exact_vs_golden": true
+  },
+  "extra_images": [
+    {
+      "image": "flat image (all pixels = 100)",
+      "fpga_hw_ms": 14.082634000033067,
+      "max_abs_diff_vs_arm_ref": 0
+    }
+  ]
+}
